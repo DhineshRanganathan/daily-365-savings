@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Daily ₹365 savings</title>
+<meta name="claude:search" content="A 365-day savings challenge tracker in rupees: save ₹1 on day 1, ₹30 on day 30, up to ₹365 on day 365. A chart of the numbers 1 to 365 shows every day, and saved days are struck off. Extra money goes into a wallet count that can strike off more days. Festive phone app in a choice of ruby, peacock or purple with gold, marigold garlands, a jewelled gold money pot and jewel-coloured numbers. Also called a money saving challenge, piggy bank or undiyal tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#b00d45"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daily 365">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff6e0;--go:#ffc93c;--goink:#43091c;--gold:#ffd04a;--top:#b00d45;--ray:#d41a5b;--bg:#4a0420;--soft:#ffd0b5;--line:#b04a68;--deep:#2b0212;--wal:#00757a;--wal2:#0a9a8f;--t1:#c2255c;--t2:#0b7a75;--t3:#7b2cbf}
+:root[data-look=peacock]{--top:#00677a;--ray:#008a94;--bg:#052f4a;--soft:#bdeee6;--line:#2f7f99;--deep:#021a2b;--wal:#8a1c7c;--wal2:#b32d8f;--t1:#0f7f5f;--t2:#1d56c9;--t3:#a3197a}
+:root[data-look=royal]{--top:#5a16a8;--ray:#7426cc;--bg:#2a0a5e;--soft:#e2cfff;--line:#7a4fc0;--deep:#160336;--wal:#b3123f;--wal2:#d62a55;--t1:#c2255c;--t2:#1d56c9;--t3:#00786f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:560px;margin:auto;padding:20px 16px}
+h1,h2,p{margin:0}h1,h2,#amt,#bal{font-family:"Rozha One","Baloo 2",Georgia,serif;font-weight:400}h1{font-size:27px;line-height:1.1;color:var(--gold)}h2{font-size:29px;line-height:1.15;color:var(--gold)}
+.soft{color:var(--soft)}
+button,input{font:inherit;color:inherit;min-height:48px;border-radius:14px;border:2px solid var(--line);background:transparent;padding:6px 16px}
+button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:default}
+.go{background:linear-gradient(#ffe48a,#ffc02e 55%,#e79a12);box-shadow:0 3px 0 #8f5200;color:var(--goink);border-color:var(--go)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2250%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229.0%22%20r%3D%227.5%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229.0%22%20r%3D%224.35%22%20fill%3D%22%23ff9d0a%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%229.0%22%20r%3D%221.65%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216.270985214936708%22%20r%3D%227.5%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216.270985214936708%22%20r%3D%224.35%22%20fill%3D%22%23ffb52e%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2216.270985214936708%22%20r%3D%221.65%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2222.4350288425444%22%20r%3D%227.5%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2222.4350288425444%22%20r%3D%224.35%22%20fill%3D%22%23ff9d0a%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2222.4350288425444%22%20r%3D%221.65%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2226.55371111771445%22%20r%3D%227.5%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2226.55371111771445%22%20r%3D%224.35%22%20fill%3D%22%23ffb52e%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2226.55371111771445%22%20r%3D%221.65%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2228.0%22%20r%3D%227.5%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2228.0%22%20r%3D%224.35%22%20fill%3D%22%23ff9d0a%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2228.0%22%20r%3D%221.65%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2226.55371111771445%22%20r%3D%227.5%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2226.55371111771445%22%20r%3D%224.35%22%20fill%3D%22%23ffb52e%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2226.55371111771445%22%20r%3D%221.65%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2222.435028842544405%22%20r%3D%227.5%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2222.435028842544405%22%20r%3D%224.35%22%20fill%3D%22%23ff9d0a%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2222.435028842544405%22%20r%3D%221.65%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2216.270985214936708%22%20r%3D%227.5%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2216.270985214936708%22%20r%3D%224.35%22%20fill%3D%22%23ffb52e%22/%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2216.270985214936708%22%20r%3D%221.65%22%20fill%3D%22%23ff8a00%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%229.000000000000002%22%20r%3D%227.5%22%20fill%3D%22%23ffc93c%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%229.000000000000002%22%20r%3D%224.35%22%20fill%3D%22%23ff9d0a%22/%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%229.000000000000002%22%20r%3D%221.65%22%20fill%3D%22%23ffc93c%22/%3E%3Cpath%20d%3D%22M0%2014Q-9%2030%200%2042Q9%2030%200%2014M96%2014Q87%2030%2096%2042Q105%2030%2096%2014%22%20fill%3D%22%231c9a52%22/%3E%3C/svg%3E") top/96px 50px repeat-x,repeating-conic-gradient(from 0deg at 76% 205px,var(--ray) 0 7deg,var(--top) 7deg 14deg)}header .in{padding-top:62px;padding-bottom:24px}
+header::after,#wal::after{content:"";display:block;height:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2222%22%3E%3Cpath%20d%3D%22M0%200H36V5H0Z%22%20fill%3D%22%23ffc93c%22/%3E%3Cpath%20d%3D%22M0%205Q18%2036%2036%205Z%22%20fill%3D%22%23ffc93c%22/%3E%3Cpath%20d%3D%22M6%205Q18%2025%2030%205Z%22%20fill%3D%22%23ff3d7f%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22%23ffe48a%22/%3E%3C/svg%3E") center/36px 22px repeat-x var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 47%;gap:8px;align-items:center;margin:8px 0 16px}
+#amt{font-size:clamp(66px,21vw,108px);line-height:1.05;color:var(--gold);text-shadow:0 3px 0 var(--deep)}
+#pot{width:100%;display:block;overflow:visible}
+#main{width:100%;min-height:60px;font-size:21px}
+#coin{opacity:0}.drop #coin{animation:d .8s ease-in}
+@keyframes d{0%{opacity:1;transform:translateY(-34px)}75%{opacity:1;transform:translateY(26px)}100%{opacity:0;transform:translateY(38px)}}
+#undo{border:0;text-decoration:underline;width:100%}
+</style>
+<header><div class="in">
+<h1>Daily ₹365 savings</h1>
+<div class="hero"><div><p id="when">Loading your savings</p><p id="amt">₹</p><p id="sub"></p></div>
+<svg id="pot" viewBox="0 0 200 210" role="img" aria-label="Clay money pot">
+<defs><clipPath id="c"><path d="M100 48C160 48 188 88 188 126C188 172 152 200 100 200C48 200 12 172 12 126C12 88 40 48 100 48Z"/></clipPath></defs>
+<ellipse cx="102" cy="204" rx="92" ry="9" fill="#3d0719" opacity=".6"/><ellipse cx="78" cy="43" rx="11" ry="6.82" fill="#a86100"/><ellipse cx="78" cy="40" rx="11" ry="6.82" fill="#ffd75a"/><ellipse cx="78" cy="40" rx="6.82" ry="3.96" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="122" cy="43" rx="11" ry="6.82" fill="#a86100"/><ellipse cx="122" cy="40" rx="11" ry="6.82" fill="#ffd75a"/><ellipse cx="122" cy="40" rx="6.82" ry="3.96" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="100" cy="40" rx="11" ry="6.82" fill="#a86100"/><ellipse cx="100" cy="37" rx="11" ry="6.82" fill="#ffd75a"/><ellipse cx="100" cy="37" rx="6.82" ry="3.96" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="88" cy="33" rx="11" ry="6.82" fill="#a86100"/><ellipse cx="88" cy="30" rx="11" ry="6.82" fill="#ffd75a"/><ellipse cx="88" cy="30" rx="6.82" ry="3.96" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="112" cy="33" rx="11" ry="6.82" fill="#a86100"/><ellipse cx="112" cy="30" rx="11" ry="6.82" fill="#ffd75a"/><ellipse cx="112" cy="30" rx="6.82" ry="3.96" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="100" cy="25" rx="11" ry="6.82" fill="#a86100"/><ellipse cx="100" cy="22" rx="11" ry="6.82" fill="#ffd75a"/><ellipse cx="100" cy="22" rx="6.82" ry="3.96" fill="none" stroke="#c47a00" stroke-width="1.6"/>
+<g id="coin"><circle cx="100" cy="14" r="15" fill="#ffe27a" stroke="#a86100" stroke-width="3"/><text x="100" y="20" font-size="18" font-weight="800" text-anchor="middle" fill="#a86100">₹</text></g>
+<g clip-path="url(#c)"><rect width="200" height="210" fill="#d98a12"/><rect id="fill" x="0" y="200" width="200" height="160" fill="#ffd84f" style="transition:y .8s"/><path d="M150 40C176 90 160 170 90 204H200V40Z" fill="#8a4300" opacity=".38"/>
+<path d="M0 98Q100 128 200 98V136Q100 168 0 136Z" style="fill:var(--top)"/><path d="M0 98Q100 128 200 98M0 136Q100 168 200 136" fill="none" stroke="#ffe9a0" stroke-width="4"/><path d="M10 152Q100 184 190 152" fill="none" stroke="#fff0b8" stroke-width="5" stroke-dasharray="1 12" stroke-linecap="round"/><path d="M30 92C38 72 54 62 74 58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".65"/></g>
+<path d="M30 114L38 123L30 132L22 123Z" fill="#12a594" stroke="#fff0b8" stroke-width="1.5"/><path d="M30 114L30 123L22 123Z" fill="#fff" opacity=".45"/><path d="M65 122L73 131L65 140L57 131Z" fill="#1c9a52" stroke="#fff0b8" stroke-width="1.5"/><path d="M65 122L65 131L57 131Z" fill="#fff" opacity=".45"/><path d="M100 125L108 134L100 143L92 134Z" fill="#2f6df0" stroke="#fff0b8" stroke-width="1.5"/><path d="M100 125L100 134L92 134Z" fill="#fff" opacity=".45"/><path d="M135 122L143 131L135 140L127 131Z" fill="#1c9a52" stroke="#fff0b8" stroke-width="1.5"/><path d="M135 122L135 131L127 131Z" fill="#fff" opacity=".45"/><path d="M170 114L178 123L170 132L162 123Z" fill="#12a594" stroke="#fff0b8" stroke-width="1.5"/><path d="M170 114L170 123L162 123Z" fill="#fff" opacity=".45"/>
+<path d="M58 46Q100 60 142 46L148 56Q100 74 52 56Z" fill="#ffd84f" stroke="#a86100" stroke-width="2"/><ellipse cx="24" cy="199" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="24" cy="196" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="24" cy="196" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="176" cy="199" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="176" cy="196" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="176" cy="196" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="44" cy="206" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="44" cy="203" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="44" cy="203" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="158" cy="206" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="158" cy="203" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="158" cy="203" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="12" cy="209" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="12" cy="206" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="12" cy="206" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="188" cy="209" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="188" cy="206" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="188" cy="206" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/><ellipse cx="32" cy="190" rx="13" ry="8.06" fill="#a86100"/><ellipse cx="32" cy="187" rx="13" ry="8.06" fill="#ffd75a"/><ellipse cx="32" cy="187" rx="8.06" ry="4.68" fill="none" stroke="#c47a00" stroke-width="1.6"/>
+</svg></div>
+<button id="main" class="go" disabled>Please wait</button>
+<button id="undo" hidden>Undo today</button>
+<p id="msg" role="status"></p>
+</div></header>
+<style>
+#setup label{display:block;margin:14px 0 6px;font-weight:700}#setup input{width:100%;margin-bottom:12px}#setup .go{width:100%}
+</style>
+<section id="setup" class="in" hidden><h2>When is day 1?</h2><p class="soft">Day 1 is ₹1, day 30 is ₹30, day 365 is ₹365. If you change this date later, your saved days stay saved.</p>
+<label for="start">Start date</label><input id="start" type="date"><button id="begin" class="go">Start saving</button><button id="cancel" hidden style="width:100%;margin-top:10px">Cancel</button></section>
+<style>
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#sum>div{border:2px solid var(--gold);border-radius:14px;padding:10px 8px;text-align:center;background:var(--t1)}#sum>div:nth-child(2){background:var(--t2)}#sum>div:nth-child(3){background:var(--t3)}#sum b{display:block;font-size:clamp(20px,5.8vw,30px);font-weight:800;line-height:1.1;color:var(--gold)}#sum span{font-size:14px;color:#fff}
+#bar{height:18px;border-radius:9px;background:var(--deep);border:2px solid var(--gold);margin:16px 0 6px;overflow:hidden}#bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d7f,#ff8a00,#ffd84f);width:0}
+#wal{background:radial-gradient(circle at 85% 20%,var(--wal2),var(--wal) 65%);border-top:5px solid var(--gold)}#wal .in{padding-bottom:16px}#bal{font-size:58px;line-height:1.1}#wal::after{background-color:var(--bg);filter:none}
+#wal form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:12px 0}#wal input{background:#fff4dc;color:#43091c;border-color:var(--gold)}#wal input::placeholder{color:#7d4c50}#auto{width:100%;border-color:var(--gold);color:var(--gold)}
+#log{margin-top:12px}#log summary{min-height:44px;cursor:pointer;font-weight:700}#log .row{padding:4px 0}
+#late{background:linear-gradient(100deg,#b5310a,#c2410c)}#late h2{color:#fff4dc}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:8px;margin-top:14px;border:4px double var(--gold);border-radius:18px;background:var(--deep)}
+#grid button{border:0;border-radius:7px;padding:0;min-height:0;aspect-ratio:1;font-size:clamp(13px,3.7vw,18px);color:#fff;background:var(--c);box-shadow:inset 0 2px 0 #ffffff59,inset 0 -3px 0 #00000038}
+#grid .ok{background:linear-gradient(135deg,#fff0ae,#ffc93c 50%,#e09a10);color:#43091c;text-decoration:line-through 2px #d11f55}#grid .late{background:#fff4dc;color:#a3123f}#grid .now{outline:3px solid #fff;outline-offset:0;font-weight:800;z-index:1}
+#ask{position:fixed;inset:auto 0 0;background:var(--bg);border-top:4px solid var(--gold);box-shadow:0 -6px 30px #0005;padding-bottom:env(safe-area-inset-bottom,0px)}#ask .row{margin-top:10px}#ask button{flex:1}
+</style>
+<main id="app" hidden>
+<div class="in"><div id="sum"><div><b id="tot"></b><span>saved in all</span></div><div><b id="cnt"></b><span>of 365 days</span></div><div><b id="left"></b><span>still to save</span></div></div><div id="bar"><i></i></div><p id="pct" class="soft"></p></div>
+<div id="wal"><div class="in"><h2>Wallet</h2><p id="bal"></p><p>Got extra money? Add it here, then use it to strike off days.</p>
+<form id="wf"><input id="extra" inputmode="numeric" autocomplete="off" placeholder="Amount in ₹" aria-label="Extra amount in rupees"><button id="addb" class="go">Add</button></form>
+<button id="auto"></button><p id="wmsg" role="status"></p>
+<details id="log" hidden><summary>Money added</summary><div id="logs"></div></details></div></div>
+<div id="late"><div class="in row"><div><h2 id="lh"></h2><p id="lp"></p></div><button id="all" class="go">Mark all saved</button></div></div>
+<div class="in"><h2>Savings chart</h2><p class="soft">Each number is the day and the rupees. Tap one to strike it off. The colour changes every 30 days.</p><div id="grid"></div></div>
+<style>#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}#looks button{padding:6px 4px;color:#fff;border-color:#ffffff55}#looks [aria-pressed=true]{border:4px solid var(--gold)}</style>
+<div class="in"><h2>Colours</h2><div id="looks"><button data-l="ruby" style="background:#b00d45">Ruby</button><button data-l="peacock" style="background:#00677a">Peacock</button><button data-l="royal" style="background:#5a16a8">Purple</button></div></div>
+<div class="in" style="border-top:2px solid var(--gold)"><p class="soft">This app keeps the record. The wallet is a count, not real money held here. Move the money yourself, by UPI to your savings account or as cash.</p><div class="row" style="margin-top:14px;justify-content:start"><button id="edit">Change start date</button><button id="bk" hidden>Save a backup</button><button id="rs" hidden>Restore backup</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="bmsg" role="status"></p></div>
+<div id="ask" role="dialog" aria-labelledby="at" hidden><div class="in"><p id="at"></p><div class="row"><button id="an">Cancel</button><button id="ay" class="go"></button></div></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),rs=n=>'₹'+n.toLocaleString('en-IN'),TARGET=66795,JEWEL=['#d0103f','#c93a00','#a86200','#4a7f00','#00823d','#007d77','#0073a3','#1f5fe0','#4f3be0','#7c22d6','#b010b8','#d0106e','#d0103f'];
+let store,docs=new Map(),later=null,start=null,paid=new Set(),wallet=0,adds=[],want=0,busy=false,ready=0,editing=false;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const num=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const today=()=>num(iso(new Date()))-num(start)+1;
+const show=s=>new Date(s*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
+const dateOf=n=>show(num(start)+n-1),add=a=>a.reduce((s,n)=>s+n,0),isDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x);
+const say=t=>$('msg').textContent=t||'',wsay=t=>$('wmsg').textContent=t||'';
+// Wallet = money added minus days struck from it. Days saved directly have no w flag.
+function derive(){
+  start=null;paid=new Set();adds=[];let used=0;
+  for(const[k,x]of docs){
+    if(k==='plan'){if(isDate(x.start))start=x.start}
+    else if(k[0]==='d'&&Number.isInteger(x.day)&&x.day>0&&x.day<366){paid.add(x.day);if(x.w)used+=x.day}
+    else if(k[0]==='a'&&Number.isInteger(x.add)&&x.add>0)adds.push({k,n:x.add,on:isDate(x.on)?x.on:null});
+  }
+  adds.sort((a,b)=>a.k<b.k?1:-1);wallet=add(adds.map(a=>a.n))-used;
+}
+const open=()=>{const o=[];for(let n=1;n<366;n++)if(!paid.has(n))o.push(n);return o};
+const missed=()=>open().filter(n=>n<today());
+const fits=()=>{let w=wallet;return open().filter(n=>n<=w&&(w-=n,true))};
+function draw(){
+  if(ready<2)return;derive();const lk=['peacock','royal'].includes(docs.get('look')?.look)?docs.get('look').look:'ruby';document.documentElement.dataset.look=lk;for(const b of $('looks').children){b.setAttribute('aria-pressed',b.dataset.l===lk);b.disabled=busy}
+  const set=!start||editing;$('setup').hidden=!set;$('app').hidden=set;$('cancel').hidden=!start;
+  const tot=add([...paid])+wallet,part=Math.min(1,Math.max(0,tot/TARGET)),y=200-152*part;$('fill').setAttribute('y',y);$('fill').style.y=y+'px';
+  if(!start){$('when').textContent='Day 1 starts with';$('amt').textContent='₹1';$('sub').textContent='and ends at ₹66,795';$('main').hidden=$('undo').hidden=true;return}
+  const t=today(),on=t>=1&&t<=365,done=on&&paid.has(t);
+  $('main').hidden=set||!on;$('undo').hidden=set||!done;$('main').disabled=busy||done;
+  $('when').textContent=t<1?'Day 1 is on '+dateOf(1):t>365?'Challenge finished':'Day '+t;
+  $('amt').textContent=on?rs(t):t<1?'₹1':paid.size+'/365';
+  $('sub').textContent=on?(done?(t<365?'Tomorrow: '+rs(t+1):'That was the last day'):'to save today'):t<1?'is the first amount':'days struck';
+  $('main').textContent=done?'Saved for today':'I saved '+rs(t);
+  $('tot').textContent=rs(tot);$('cnt').textContent=paid.size;$('left').textContent=rs(Math.max(0,TARGET-tot));
+  const p=part*100;$('bar').firstElementChild.style.width=p+'%';$('pct').textContent=(p>0&&p<.1?'Under 0.1':p.toFixed(1))+'% of '+rs(TARGET);
+  $('bal').textContent=rs(wallet);const f=fits();$('auto').disabled=busy||!f.length;$('addb').disabled=busy;
+  $('auto').textContent=f.length?'Strike '+f.length+(f.length===1?' day':' days')+' for me ('+rs(add(f))+')':'Add money to strike days';
+  $('log').hidden=!adds.length;$('logs').replaceChildren(...adds.slice(0,20).map(a=>{const r=document.createElement('div'),q=document.createElement('span'),b=document.createElement('button');r.className='row';q.textContent=rs(a.n)+(a.on?' on '+show(num(a.on)):'');b.textContent='Remove';b.dataset.k=a.k;b.dataset.a=a.n;b.disabled=busy;r.append(q,b);return r}));
+  const late=missed();$('late').hidden=!late.length;$('lh').textContent=late.length+(late.length===1?' missed day':' missed days');$('lp').textContent=rs(add(late))+' to catch up';$('all').disabled=busy;
+  if(!$('grid').firstChild)$('grid').innerHTML=Array.from({length:365},(_,i)=>'<button style="--c:'+JEWEL[Math.floor(i/30)]+'" data-n="'+(i+1)+'">'+(i+1)+'</button>').join('');
+  [...$('grid').children].forEach((b,i)=>{const n=i+1,s=paid.has(n);b.className=(s?'ok':n<t?'late':'')+(n===t?' now':'');b.disabled=busy;b.setAttribute('aria-label',n+(s?', saved':n<t?', missed':'')+(n===t?', today':''))});
+  $('ask').hidden=!want;if(want){const s=paid.has(want),short=want-wallet;$('at').textContent='Day '+want+', '+dateOf(want)+'. '+(s?'Already saved.':'Wallet has '+rs(wallet)+'.');$('ay').textContent=s?'Remove the strike':short>0?(wallet>0?'Add '+rs(short)+' and strike':'I saved '+rs(want)):'Strike using wallet';$('ay').disabled=busy}
+}
+// ops: [key, value] saves, [key, null] deletes
+async function run(ops,err=say,drop){
+  if(busy)return false;busy=true;err('');draw();let ok=true;
+  try{for(let i=0;i<ops.length;i+=10)await Promise.all(ops.slice(i,i+10).map(async([k,v])=>{await(v?store.put(k,v):store.del(k));v?docs.set(k,v):docs.delete(k)}));
+    if(drop){$('pot').classList.remove('drop');void $('pot').getBoundingClientRect();$('pot').classList.add('drop')}
+  }catch(e){ok=false;err('That did not save. Check your internet and try again.')}
+  busy=false;if(later&&!ok)docs=later;later=null;draw();return ok;
+}
+const day=(n,w)=>['d'+n,w?{day:n,savedOn:iso(new Date()),w:true}:{day:n,savedOn:iso(new Date())}];
+const money=n=>['a'+Date.now(),{add:n,on:iso(new Date())}];
+$('main').onclick=()=>run([day(today())],say,1);$('undo').onclick=()=>run([['d'+today(),null]]);
+$('all').onclick=()=>run(missed().map(n=>day(n)),say,1);
+$('auto').onclick=async()=>{const f=fits();if(await run(f.map(n=>day(n,1)),wsay,1))wsay('Struck '+f.length+(f.length===1?' day.':' days.')+' '+rs(wallet)+' left in the wallet.')};
+$('wf').onsubmit=async e=>{e.preventDefault();const n=Number($('extra').value.replace(/[₹,\s]/g,''));if(!Number.isInteger(n)||n<1||n>1e7)return wsay('Enter a whole amount, such as 500.');if(await run([money(n)],wsay,1)){$('extra').value='';wsay(rs(n)+' added.')}};
+$('logs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.a>wallet)return wsay('This money has already struck some days. Undo those days first.');run([[b.dataset.k,null]],wsay)};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){want=+b.dataset.n;draw();$('ay').focus()}};
+$('an').onclick=()=>{want=0;draw()};$('ay').onclick=async()=>{const n=want,s=n-wallet;want=0;if(paid.has(n))return run([['d'+n,null]]);await run(s<=0?[day(n,1)]:wallet>0?[money(s),day(n,1)]:[day(n)],say,1)};
+$('looks').onclick=e=>{const b=e.target.closest('button');if(b)run([['look',{look:b.dataset.l}]])};
+$('edit').onclick=()=>{editing=true;$('start').value=start;draw();scrollTo(0,0)};$('cancel').onclick=()=>{editing=false;draw()};
+$('begin').onclick=async()=>{const v=$('start').value;if(!v)return say('Choose a start date first.');if(await run([['plan',{start:v}]])){editing=false;draw()}};
+const fail=t=>{if(ready<2){$('when').textContent='Not loaded';$('main').hidden=true;say(t)}};
+// Installed app: records stay on this phone.
+function phone(){
+  const K='daily365',read=()=>JSON.parse(localStorage.getItem(K)||'{}'),write=o=>localStorage.setItem(K,JSON.stringify(o));
+  store={put:async(k,v)=>{const o=read();o[k]=v;write(o)},del:async k=>{const o=read();delete o[k];write(o)}};
+  try{docs=new Map(Object.entries(read()))}catch(e){return fail('This browser is blocking storage. Turn off private browsing and open the app again.')}
+  navigator.storage?.persist?.().catch(()=>{});ready=2;$('bk').hidden=$('rs').hidden=false;draw();
+  $('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(read())],{type:'application/json'}));a.download='daily-365-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+  $('rs').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!isDate(o?.plan?.start))throw 0;const old=read();write(o);docs=new Map(Object.entries(o));draw();$('bmsg').textContent='Backup restored. ';const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{write(old);docs=new Map(Object.entries(old));$('bmsg').textContent='';draw()};$('bmsg').append(u)}catch(e){$('bmsg').textContent='That file is not a backup from this app.'}};
+}
+async function boot(s){
+  $('start').value=s?.v||iso(new Date());$('extra').value=s?.x||'';editing=!!s?.editing;
+  if(!window.claude)return phone();
+  const timer=setTimeout(()=>fail('Your savings could not load. Check your internet, then open the app again.'),15000);
+  try{
+    const db=await claude.use('db'),u=await claude.use('user'),id=u&&await u.id();
+    if(!db||!id){clearTimeout(timer);return fail('Open this page while signed in to Claude, so your savings can be stored.')}
+    const base='data/users/'+id;store={put:(k,v)=>db.doc(base+'/'+k).set(v),del:k=>db.doc(base+'/'+k).delete()};
+    db.collection(base).onSnapshot(q=>{
+      const m=new Map(q.docs.map(d=>[d.id.split('/').pop(),d.data()]));
+      if(!m.has('plan')&&q.metadata?.fromCache)return;
+      if(busy){later=m;return}
+      docs=m;clearTimeout(timer);if(ready<2){ready=2;say('')}draw();
+    },()=>{clearTimeout(timer);fail('Your savings could not load. Open the app again.')});
+  }catch(e){clearTimeout(timer);fail('Your savings could not load. Open the app again.')}
+}
+let last=iso(new Date());const tick=()=>{const n=iso(new Date());if(n!==last){last=n;draw()}};
+setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('start').value,x:$('extra').value,editing}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>

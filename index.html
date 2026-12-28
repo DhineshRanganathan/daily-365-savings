@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Daily ₹365 savings</title>
-<meta name="claude:search" content="A 365-day savings challenge tracker in rupees: save ₹1 on day 1, ₹30 on day 30, up to ₹365 on day 365. A chart of the numbers 1 to 365 shows every day, and saved days are struck off. Extra money goes into a wallet count that can strike off more days. Festive phone app in a choice of ruby, peacock or purple with gold, marigold garlands, a jewelled gold money pot and jewel-coloured numbers. Also called a money saving challenge, piggy bank or undiyal tracker.">
+<meta name="claude:search" content="A 365-day savings challenge tracker in rupees: save ₹1 on day 1, ₹30 on day 30, up to ₹365 on day 365. Welcome pages explain the challenge, then a bottom menu opens the Home, Chart, Wallet and More pages. A chart of the numbers 1 to 365 shows every day, and saved days are struck off. Extra money goes into a wallet count that can strike off more days. Festive phone app in a choice of ruby, peacock or purple with gold, marigold garlands, a jewelled gold money pot and jewel-coloured numbers. Also called a money saving challenge, piggy bank or undiyal tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo-180.png"><link rel="icon" href="logo-192.png"><meta name="theme-color" content="#b00d45"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daily 365">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Rozha+One&display=swap">
@@ -32,6 +32,30 @@ header::after,#wal::after{content:"";display:block;height:22px;background:url("d
 @keyframes d{0%{opacity:1;transform:translateY(-34px)}75%{opacity:1;transform:translateY(26px)}100%{opacity:0;transform:translateY(38px)}}
 #undo{border:0;text-decoration:underline;width:100%}
 </style>
+<style>
+body[data-v=home],body[data-v=chart],body[data-v=wallet],body[data-v=more]{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body:not([data-v=home]) :is(.hero,#main,#undo){display:none}body:not([data-v=home]) h1{font-size:36px}
+#msg:not(:empty){position:fixed;z-index:4;left:16px;right:16px;bottom:96px;max-width:528px;margin:auto;padding:12px 16px;border-radius:14px;background:#fff4dc;color:#43091c}
+#nav{position:fixed;z-index:3;inset:auto 0 0;background:var(--deep);border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 7px;color:var(--soft);text-decoration:none;font-size:14px;font-weight:700;line-height:1.2}
+#nav svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nav [aria-current]{color:#43091c;background:linear-gradient(#ffe48a,#ffc02e)}
+#intro{min-height:100vh;min-height:100dvh;background:repeating-conic-gradient(from 0deg at 50% 210px,var(--ray) 0 7deg,var(--top) 7deg 14deg)}
+#intro .in{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:16px;padding-top:28px;padding-bottom:28px}
+#intro h2{font-size:clamp(34px,10vw,44px);line-height:1.08}#intro section{display:grid;gap:16px}
+#intro img{width:min(58vw,240px);aspect-ratio:1;border-radius:22%;margin:auto;box-shadow:0 10px 26px #0007}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.facts div{border:2px solid var(--gold);border-radius:14px;padding:10px 6px;text-align:center;background:var(--bg);font-size:14px;line-height:1.3}.facts b{display:block;font-size:clamp(20px,6vw,27px);color:var(--gold);line-height:1.2}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px;line-height:1.35}.steps b{display:block;color:var(--gold);font-size:19px}.steps i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe48a,#ffb82e);color:#43091c;font:800 24px "Baloo 2",sans-serif}
+#go{margin-top:auto;display:grid;gap:14px}#go .row{flex-wrap:nowrap}#go button{flex:1;font-size:19px;min-height:56px}#ib{background:var(--bg);border-color:var(--gold)}
+#dots{display:flex;gap:8px;justify-content:center}#dots i{width:10px;height:10px;border-radius:9px;background:#ffffff70}#dots .on{width:30px;background:var(--gold)}
+#key{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:15px}#key span{display:flex;gap:7px;align-items:center}#key i{width:20px;height:20px;border-radius:6px}
+</style>
+<div id="intro" hidden><div class="in">
+<section id="i0"><img src="welcome.jpg" alt="Daily 365 logo"><h2>Save a little every day</h2><p>Save ₹1 on day 1, ₹2 on day 2 and ₹30 on day 30, up to ₹365 on day 365. Small amounts grow into a big one.</p><div class="facts"><div><b>₹465</b>after 30 days</div><div><b>₹16,290</b>after 180 days</div><div><b>₹66,795</b>after 365 days</div></div></section>
+<section id="i1" hidden><h2>How it works</h2><ol class="steps"><li><i>1</i><div><b>See today's amount</b>The Home page shows how much to save today.</div></li><li><i>2</i><div><b>Move the money</b>Send it by UPI to your own savings account, or keep it aside as cash.</div></li><li><i>3</i><div><b>Tap "I saved"</b>The number is struck off on your chart.</div></li><li><i>4</i><div><b>Got extra money?</b>Add it to the Wallet and strike off more days.</div></li></ol><p>The app only keeps the record. It never takes or holds your money.</p></section>
+<div id="go"><div id="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="row"><button id="ib">Back</button><button id="in" class="go">Next</button></div></div>
+</div></div>
 <header><div class="in">
 <h1>Daily ₹365 savings</h1>
 <div class="hero"><div><p id="when">Loading your savings</p><p id="amt">₹</p><p id="sub"></p></div>
@@ -52,7 +76,7 @@ header::after,#wal::after{content:"";display:block;height:22px;background:url("d
 #setup label{display:block;margin:14px 0 6px;font-weight:700}#setup input{width:100%;margin-bottom:12px}#setup .go{width:100%}
 </style>
 <section id="setup" class="in" hidden><h2>When is day 1?</h2><p class="soft">Day 1 is ₹1, day 30 is ₹30, day 365 is ₹365. If you change this date later, your saved days stay saved.</p>
-<label for="start">Start date</label><input id="start" type="date"><button id="begin" class="go">Start saving</button><button id="cancel" hidden style="width:100%;margin-top:10px">Cancel</button></section>
+<label for="start">Start date</label><input id="start" type="date"><button id="begin" class="go">Start saving</button><button id="cancel" hidden style="width:100%;margin-top:10px">Cancel</button><button id="rs2" hidden style="width:100%;margin-top:10px">I have a backup file</button></section>
 <style>
 #sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#sum>div{border:2px solid var(--gold);border-radius:14px;padding:10px 8px;text-align:center;background:var(--t1)}#sum>div:nth-child(2){background:var(--t2)}#sum>div:nth-child(3){background:var(--t3)}#sum b{display:block;font-size:clamp(20px,5.8vw,30px);font-weight:800;line-height:1.1;color:var(--gold)}#sum span{font-size:14px;color:#fff}
 #bar{height:18px;border-radius:9px;background:var(--deep);border:2px solid var(--gold);margin:16px 0 6px;overflow:hidden}#bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d7f,#ff8a00,#ffd84f);width:0}
@@ -63,25 +87,33 @@ header::after,#wal::after{content:"";display:block;height:22px;background:url("d
 #grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:8px;margin-top:14px;border:4px double var(--gold);border-radius:18px;background:var(--deep)}
 #grid button{border:0;border-radius:7px;padding:0;min-height:0;aspect-ratio:1;font-size:clamp(13px,3.7vw,18px);color:#fff;background:var(--c);box-shadow:inset 0 2px 0 #ffffff59,inset 0 -3px 0 #00000038}
 #grid .ok{background:linear-gradient(135deg,#fff0ae,#ffc93c 50%,#e09a10);color:#43091c;text-decoration:line-through 2px #d11f55}#grid .late{background:#fff4dc;color:#a3123f}#grid .now{outline:3px solid #fff;outline-offset:0;font-weight:800;z-index:1}
-#ask{position:fixed;inset:auto 0 0;background:var(--bg);border-top:4px solid var(--gold);box-shadow:0 -6px 30px #0005;padding-bottom:env(safe-area-inset-bottom,0px)}#ask .row{margin-top:10px}#ask button{flex:1}
+#ask{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:4px solid var(--gold);box-shadow:0 -6px 30px #0005;padding-bottom:env(safe-area-inset-bottom,0px)}#ask .row{margin-top:10px}#ask button{flex:1}
 </style>
 <main id="app" hidden>
-<div class="in"><div id="sum"><div><b id="tot"></b><span>saved in all</span></div><div><b id="cnt"></b><span>of 365 days</span></div><div><b id="left"></b><span>still to save</span></div></div><div id="bar"><i></i></div><p id="pct" class="soft"></p></div>
-<div id="wal"><div class="in"><h2>Wallet</h2><p id="bal"></p><p>Got extra money? Add it here, then use it to strike off days.</p>
+<div class="in" data-v="home"><div id="sum"><div><b id="tot"></b><span>saved in all</span></div><div><b id="cnt"></b><span>of 365 days</span></div><div><b id="left"></b><span>still to save</span></div></div><div id="bar"><i></i></div><p id="pct" class="soft"></p></div>
+<div id="wal" data-v="wallet"><div class="in"><h2>Your balance</h2><p id="bal"></p><p>Got extra money? Add it here, then use it to strike off days.</p>
 <form id="wf"><input id="extra" inputmode="numeric" autocomplete="off" placeholder="Amount in ₹" aria-label="Extra amount in rupees"><button id="addb" class="go">Add</button></form>
 <button id="auto"></button><p id="wmsg" role="status"></p>
 <details id="log" hidden><summary>Money added</summary><div id="logs"></div></details></div></div>
-<div id="late"><div class="in row"><div><h2 id="lh"></h2><p id="lp"></p></div><button id="all" class="go">Mark all saved</button></div></div>
-<div class="in"><h2>Savings chart</h2><p class="soft">Each number is the day and the rupees. Tap one to strike it off. The colour changes every 30 days.</p><div id="grid"></div></div>
+<div data-v="home"><div id="late"><div class="in row"><div><h2 id="lh"></h2><p id="lp"></p></div><button id="all" class="go">Mark all saved</button></div></div></div>
+<div class="in" data-v="chart"><p>Each number is the day and the rupees. Tap one to strike it off.</p><div id="key"><span><i style="background:#ffc93c"></i>Saved</span><span><i style="background:#fff4dc"></i>Missed</span><span><i style="border:3px solid #fff"></i>Today</span></div><div id="grid"></div></div>
 <style>#looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}#looks button{padding:6px 4px;color:#fff;border-color:#ffffff55}#looks [aria-pressed=true]{border:4px solid var(--gold)}</style>
-<div class="in"><h2>Colours</h2><div id="looks"><button data-l="ruby" style="background:#b00d45">Ruby</button><button data-l="peacock" style="background:#00677a">Peacock</button><button data-l="royal" style="background:#5a16a8">Purple</button></div></div>
-<div class="in" style="border-top:2px solid var(--gold)"><p class="soft">This app keeps the record. The wallet is a count, not real money held here. Move the money yourself, by UPI to your savings account or as cash.</p><div class="row" style="margin-top:14px;justify-content:start"><button id="edit">Change start date</button><button id="bk" hidden>Save a backup</button><button id="rs" hidden>Restore backup</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="bmsg" role="status"></p></div>
+<div class="in" data-v="more"><h2>Colours</h2><div id="looks"><button data-l="ruby" style="background:#b00d45">Ruby</button><button data-l="peacock" style="background:#00677a">Peacock</button><button data-l="royal" style="background:#5a16a8">Purple</button></div></div>
+<div class="in" data-v="more" style="border-top:2px solid var(--gold)"><p class="soft">This app keeps the record. The wallet is a count, not real money held here. Move the money yourself, by UPI to your savings account or as cash.</p><div class="row" style="margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))"><button id="help">How it works</button><button id="edit">Change start date</button><button id="bk" hidden>Save a backup</button><button id="rs" hidden>Restore backup</button></div><p id="bmsg" role="status"></p></div>
 <div id="ask" role="dialog" aria-labelledby="at" hidden><div class="in"><p id="at"></p><div class="row"><button id="an">Cancel</button><button id="ay" class="go"></button></div></div></div>
 </main>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<nav id="nav" aria-label="Pages" hidden><div>
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg>Home</a>
+<a href="#chart"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>Chart</a>
+<a href="#wallet"><svg viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11v3M20 11h-5a2.2 2.2 0 0 0 0 4.4h5"/></svg>Wallet</a>
+<a href="#more"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</a>
+</div></nav>
 <script>
 {
 const $=i=>document.getElementById(i),rs=n=>'₹'+n.toLocaleString('en-IN'),TARGET=66795,JEWEL=['#d0103f','#c93a00','#a86200','#4a7f00','#00823d','#007d77','#0073a3','#1f5fe0','#4f3be0','#7c22d6','#b010b8','#d0106e','#d0103f'];
-let store,docs=new Map(),later=null,start=null,paid=new Set(),wallet=0,adds=[],want=0,busy=false,ready=0,editing=false;
+let store,docs=new Map(),later=null,start=null,paid=new Set(),wallet=0,adds=[],want=0,busy=false,ready=0,editing=false,intro=0,help=false;
+const PAGES={home:'Daily ₹365 savings',chart:'Savings chart',wallet:'Wallet',more:'More'},page=()=>{const h=location.hash.slice(1);return PAGES[h]?h:'home'};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const num=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
 const today=()=>num(iso(new Date()))-num(start)+1;
@@ -103,7 +135,12 @@ const missed=()=>open().filter(n=>n<today());
 const fits=()=>{let w=wallet;return open().filter(n=>n<=w&&(w-=n,true))};
 function draw(){
   if(ready<2)return;derive();const lk=['peacock','royal'].includes(docs.get('look')?.look)?docs.get('look').look:'ruby';document.documentElement.dataset.look=lk;for(const b of $('looks').children){b.setAttribute('aria-pressed',b.dataset.l===lk);b.disabled=busy}
-  const set=!start||editing;$('setup').hidden=!set;$('app').hidden=set;$('cancel').hidden=!start;
+  const set=!start||editing;const info=help||(!start&&intro<2),v=set?'home':page(),k=help?intro%2:intro;
+  $('intro').hidden=!info;document.querySelector('header').hidden=info;$('nav').hidden=set||info;document.body.dataset.v=info?'intro':set?'setup':v;document.querySelector('h1').textContent=set?'Choose your start date':PAGES[v];
+  if(info){$('i0').hidden=k!==0;$('i1').hidden=k!==1;$('ib').hidden=k===0&&!help;$('ib').textContent=k===0?'Close':'Back';$('in').textContent=help&&k===1?'Done':'Next';$('dots').lastElementChild.hidden=help;[...$('dots').children].forEach((d,i)=>d.className=i===k?'on':'')}
+  for(const e of document.querySelectorAll('[data-v]'))if(e!==document.body)e.hidden=e.dataset.v!==v;
+  for(const a of $('nav').querySelectorAll('a'))a.hash.slice(1)===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  $('setup').hidden=!set||info;$('app').hidden=set||info;$('cancel').hidden=!start;
   const tot=add([...paid])+wallet,part=Math.min(1,Math.max(0,tot/TARGET)),y=200-152*part;$('fill').setAttribute('y',y);$('fill').style.y=y+'px';
   if(!start){$('when').textContent='Day 1 starts with';$('amt').textContent='₹1';$('sub').textContent='and ends at ₹66,795';$('main').hidden=$('undo').hidden=true;return}
   const t=today(),on=t>=1&&t<=365,done=on&&paid.has(t);
@@ -140,21 +177,26 @@ $('logs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.data
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b){want=+b.dataset.n;draw();$('ay').focus()}};
 $('an').onclick=()=>{want=0;draw()};$('ay').onclick=async()=>{const n=want,s=n-wallet;want=0;if(paid.has(n))return run([['d'+n,null]]);await run(s<=0?[day(n,1)]:wallet>0?[money(s),day(n,1)]:[day(n)],say,1)};
 $('looks').onclick=e=>{const b=e.target.closest('button');if(b)run([['look',{look:b.dataset.l}]])};
+const top0=()=>{draw();scrollTo(0,0)};
+$('in').onclick=()=>{if(help&&intro===1)help=false;else intro++;top0()};
+$('ib').onclick=()=>{if(help&&intro===0)help=false;else intro--;top0()};
+$('help').onclick=()=>{help=true;intro=0;top0()};
+addEventListener('hashchange',()=>{want=0;help=editing=false;say('');top0()});
 $('edit').onclick=()=>{editing=true;$('start').value=start;draw();scrollTo(0,0)};$('cancel').onclick=()=>{editing=false;draw()};
-$('begin').onclick=async()=>{const v=$('start').value;if(!v)return say('Choose a start date first.');if(await run([['plan',{start:v}]])){editing=false;draw()}};
-const fail=t=>{if(ready<2){$('when').textContent='Not loaded';$('main').hidden=true;say(t)}};
+$('begin').onclick=async()=>{const v=$('start').value;if(!v)return say('Choose a start date first.');if(await run([['plan',{start:v}]])){editing=false;top0()}};
+const fail=t=>{if(ready<2){$('intro').hidden=true;$('when').textContent='Not loaded';$('main').hidden=true;say(t)}};
 // Installed app: records stay on this phone.
 function phone(){
   const K='daily365',read=()=>JSON.parse(localStorage.getItem(K)||'{}'),write=o=>localStorage.setItem(K,JSON.stringify(o));
   store={put:async(k,v)=>{const o=read();o[k]=v;write(o)},del:async k=>{const o=read();delete o[k];write(o)}};
   try{docs=new Map(Object.entries(read()))}catch(e){return fail('This browser is blocking storage. Turn off private browsing and open the app again.')}
-  navigator.storage?.persist?.().catch(()=>{});ready=2;$('bk').hidden=$('rs').hidden=false;draw();
+  navigator.storage?.persist?.().catch(()=>{});ready=2;$('bk').hidden=$('rs').hidden=$('rs2').hidden=false;$('rs2').onclick=()=>$('file').click();draw();
   $('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(read())],{type:'application/json'}));a.download='daily-365-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
   $('rs').onclick=()=>$('file').click();
-  $('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!isDate(o?.plan?.start))throw 0;const old=read();write(o);docs=new Map(Object.entries(o));draw();$('bmsg').textContent='Backup restored. ';const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{write(old);docs=new Map(Object.entries(old));$('bmsg').textContent='';draw()};$('bmsg').append(u)}catch(e){$('bmsg').textContent='That file is not a backup from this app.'}};
+  $('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!isDate(o?.plan?.start))throw 0;const old=read();write(o);docs=new Map(Object.entries(o));draw();$('bmsg').textContent='Backup restored. ';const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{write(old);docs=new Map(Object.entries(old));$('bmsg').textContent='';draw()};$('bmsg').append(u)}catch(e){say('That file is not a backup from this app.')}};
 }
 async function boot(s){
-  $('start').value=s?.v||iso(new Date());$('extra').value=s?.x||'';editing=!!s?.editing;
+  $('start').value=s?.v||iso(new Date());$('extra').value=s?.x||'';editing=!!s?.editing;intro=s?.intro||0;help=!!s?.help;
   if(!window.claude)return phone();
   const timer=setTimeout(()=>fail('Your savings could not load. Check your internet, then open the app again.'),15000);
   try{
@@ -171,7 +213,7 @@ async function boot(s){
 }
 let last=iso(new Date());const tick=()=>{const n=iso(new Date());if(n!==last){last=n;draw()}};
 setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('start').value,x:$('extra').value,editing}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:$('start').value,x:$('extra').value,editing,intro,help}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
